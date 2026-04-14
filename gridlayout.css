@@ -1,0 +1,61 @@
+/* Mobile (1 Kolom) */
+.container {
+    display: grid;
+    min-height: 100vh;
+    grid-template-areas: 
+    "header" 
+    "nav"
+    "content"
+    "ads"
+    "footer";
+    grid-template-rows: auto auto 1fr auto auto;
+    padding: 10px;
+    gap: 10px;
+}
+
+header {
+    grid-area: header;
+    background-color: maroon;
+}
+nav {
+    grid-area: nav;
+    background-color: gray;
+}
+.content {
+    grid-area: content;
+    background-color: bisque;
+}
+.ads {
+    grid-area: ads;
+    background-color: lightgrey;
+}
+footer {
+    grid-area: footer;
+    background-color: black;
+    color: white;
+}
+
+/* Tablet (2 Kolom) */
+@media screen and (min-width: 768px) {
+    .container {
+        grid-template-areas: 
+        "header header"
+        "nav nav"
+        "content ads"
+        "footer footer";
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto 1fr auto;
+    }
+}
+
+/* Laptop/Desktop (3 Kolom) */
+@media screen and (min-width: 1024px) {
+    .container {
+        grid-template-areas: 
+        "header header header"
+        "nav content ads"
+        "footer footer footer";
+        grid-template-columns: 200px 1fr 200px;
+        grid-template-rows: auto 1fr auto;
+    }
+}
